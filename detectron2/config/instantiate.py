@@ -28,7 +28,9 @@ def dump_dataclass(obj: Any):
         v = getattr(obj, f.name)
         if dataclasses.is_dataclass(v):
             v = dump_dataclass(v)
-        if isinstance(v, (list, tuple)):
+        elif isinstance(v, abc.Mapping):
+            v = {k: dump_dataclass(x) if dataclasses.is_dataclass(x) else x for k, x in v.items()}
+        elif isinstance(v, (list, tuple)):
             v = [dump_dataclass(x) if dataclasses.is_dataclass(x) else x for x in v]
         ret[f.name] = v
     return ret
