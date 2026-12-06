@@ -56,6 +56,26 @@ A complete list of registries can be found in [API documentation](../modules/mod
 You can register components in these registries to customize different parts of a model, or the
 entire model.
 
+## Fine-tune a transformer backbone
+
+The [ViTDet Mask R-CNN config](../../projects/ViTDet/configs/COCO/mask_rcnn_vitdet_b_100ep.py)
+pairs a ViT-B backbone with a pretrained MAE checkpoint. From the repository root,
+start training on registered COCO data with:
+
+```sh
+python tools/lazyconfig_train_net.py --config-file projects/ViTDet/configs/COCO/mask_rcnn_vitdet_b_100ep.py
+```
+
+For another single-scale transformer, start with the
+[ViT backbone and feature pyramid definition](../../configs/common/models/mask_rcnn_vitdet.py).
+Wrap the encoder as a `Backbone` whose `forward` returns a dictionary of NCHW feature maps.
+For a token encoder, remove any class token and reshape patch tokens to the patch grid.
+Report the feature name, channels, and patch stride in `output_shape()`.
+Set `model.backbone.net` to the wrapped encoder and `model.backbone.in_feature` to its output name.
+The pyramid then supplies multiscale features to the proposal generator and ROI heads.
+Set `train.init_checkpoint` to weights compatible with the wrapped encoder's parameter names
+and shapes, and check the loading log for missing backbone parameters.
+
 ## Construct Models with Explicit Arguments
 
 Registry is a bridge to connect names in config files to the actual code.
