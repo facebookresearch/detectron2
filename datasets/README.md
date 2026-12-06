@@ -21,7 +21,7 @@ $DETECTRON2_DATASETS/
 You can set the location for builtin datasets by `export DETECTRON2_DATASETS=/path/to/datasets`.
 If left unset, the default is `./datasets` relative to your current working directory.
 
-The [model zoo](https://github.com/facebookresearch/detectron2/blob/master/MODEL_ZOO.md)
+The [model zoo](https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md)
 contains configs and models that use these builtin datasets.
 
 ## Expected dataset structure for [COCO instance/keypoint detection](https://cocodataset.org/#download):
