@@ -499,7 +499,18 @@ Important Notes:
 `horse_5004`, `sheep_5004` and `zebra_5002`. The reference models used for
 `ds2_train` and `ds2_val` are `bear_4936`, `cow_5002`, `cat_7466`,
 `dog_7466`, `elephant_5002`, `giraffe_5002`, `horse_5004`, `sheep_5004` and `zebra_5002`.
-So reference models for categories `cat` aind `dog` are different for `ds1` and `ds2`.
+Use the mesh for the dataset split when loading cat and dog annotations.
+The [mesh registry](../densepose/data/meshes/builtin.py) lists geometry and auxiliary files for every mesh,
+including the [bear](https://dl.fbaipublicfiles.com/densepose/meshes/bear_4936.pkl)
+and [giraffe](https://dl.fbaipublicfiles.com/densepose/meshes/giraffe_5002.pkl) geometry files.
+To find the registered URLs for another mesh in an installed DensePose environment, run
+
+```python
+from densepose.data.meshes.catalog import MeshCatalog
+
+mesh = MeshCatalog["cat_7466"]
+print(mesh.data, mesh.geodists, mesh.symmetry, mesh.texcoords)
+```
 
 2. Some annotations from `ds1_train` are reused in `ds2_train` (4538 DensePose annotations
 and 21275 segmentation annotations). The ones for cat and dog categories were remapped
