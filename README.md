@@ -37,6 +37,27 @@ to learn about basic usage.
 Learn more at our [documentation](https://detectron2.readthedocs.org).
 And see [projects/](projects/) for some projects that are built on top of detectron2.
 
+### How a training batch moves through Detectron2
+
+```mermaid
+flowchart LR
+    catalog["DatasetCatalog"] --> mapper["DatasetMapper"]
+    mapper --> loader["Batched data loader"]
+    loader --> trainer["Trainer"]
+    trainer --> model["GeneralizedRCNN"]
+    model --> backbone["Backbone"]
+    backbone --> rpn["Proposal generator"]
+    backbone --> roi["ROI heads"]
+    rpn --> roi
+    rpn --> losses["Training losses"]
+    roi --> losses
+    losses --> optimizer["Optimizer step"]
+```
+
+For a standard Faster R-CNN run, the [data pipeline](detectron2/data),
+[training loop](detectron2/engine/train_loop.py), and
+[model forward pass](detectron2/modeling/meta_arch/rcnn.py) implement these steps.
+
 ## Model Zoo and Baselines
 
 We provide a large set of baseline results and trained models available for download in the [Detectron2 Model Zoo](MODEL_ZOO.md).
