@@ -82,6 +82,7 @@ def list_keyframes(video_fpath: str, video_stream_idx: int = 0) -> FrameTsList:
                     return keyframes
                 if packet.is_keyframe:
                     keyframes.append(pts)
+            # pyrefly: ignore [unreachable]
             return keyframes
     except OSError as e:
         logger = logging.getLogger(__name__)

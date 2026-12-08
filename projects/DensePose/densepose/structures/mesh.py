@@ -140,7 +140,7 @@ def load_mesh_data(
         # pyre-fixme[7]: Expected `Tuple[Optional[Tensor], Optional[Tensor]]` but
         #  got `Tensor`.
         return torch.as_tensor(pickle.load(hFile)[field], dtype=torch.float).to(device)
-    # pyrefly: ignore [bad-return]
+    # pyrefly: ignore [bad-return, unreachable]
     return None
 
 
@@ -150,6 +150,7 @@ def load_mesh_auxiliary_data(
     fpath_local = PathManager.get_local_path(fpath)
     with PathManager.open(fpath_local, "rb") as hFile:
         return torch.as_tensor(pickle.load(hFile), dtype=torch.float).to(device)
+    # pyrefly: ignore [unreachable]
     return None
 
 
@@ -165,6 +166,7 @@ def load_mesh_symmetry(
             ).to(device),
         }
         return symmetry
+    # pyrefly: ignore [unreachable]
     return None
 
 

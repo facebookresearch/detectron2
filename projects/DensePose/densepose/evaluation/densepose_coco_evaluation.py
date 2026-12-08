@@ -578,6 +578,7 @@ class DensePoseCocoEval:
             )
         else:
             raise Exception(f"No mask data in the detection: {dt}")
+        # pyrefly: ignore [unreachable]
         raise ValueError('The prediction dict needs to contain either "densepose" or "cse_mask"')
 
     def _extract_iuv(
