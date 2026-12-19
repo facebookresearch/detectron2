@@ -180,7 +180,7 @@ image.jpg dp_contour,bbox -v
 ```bash
 python apply_net.py show configs/densepose_rcnn_R_50_FPN_s1x.yaml  \
 https://dl.fbaipublicfiles.com/densepose/densepose_rcnn_R_50_FPN_s1x/165712039/model_final_162be9.pkl \
-image.jpg dp_iuv_texture,bbox --texture_atlas texture_from_SURREAL.jpg -v
+image.jpg dp_iuv_texture,bbox --texture_atlas texture_from_SURREAL.png -v
 ```
 ![Bounding Box + IUV Texture Transfer Visualization](https://dl.fbaipublicfiles.com/densepose/web/apply_net/res_bbox_dp_iuv_texture.jpg)
 
@@ -200,4 +200,18 @@ image.jpg dp_cse_texture,bbox  --texture_atlases_map '{"smpl_27554": "smpl_uvSna
 ```
 ![Bounding Box + CSE Texture Transfer Visualization](https://dl.fbaipublicfiles.com/densepose/web/apply_net/res_bbox_dp_cse_texture.jpg)
 
-The texture files can be found in the `doc/images` folder
+For example 5, download [texture_from_SURREAL.png](https://raw.githubusercontent.com/facebookresearch/DensePose/main/DensePoseData/demo_data/texture_from_SURREAL.png)
+into the working directory. The IUV atlas has four columns and six rows of square body-part tiles.
+For example 7, replace `smpl_uvSnapshot_colors.jpg` with the path to an RGB texture image drawn
+in the UV layout of the `smpl_27554` mesh.
+
+To try example 7 with a generated texture, run this in the working directory first.
+The red and green gradients make the two texture coordinates visible on the mesh.
+
+```python
+import numpy as np
+from PIL import Image
+
+u, v = np.meshgrid(np.arange(256, dtype=np.uint8), np.arange(256, dtype=np.uint8))
+Image.fromarray(np.stack((u, v, np.full_like(u, 128)), axis=-1)).save("smpl_uvSnapshot_colors.jpg")
+```
