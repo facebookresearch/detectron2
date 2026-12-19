@@ -44,7 +44,7 @@ logic.
 
 To train a model with "train_net.py", first
 setup the corresponding datasets following
-[datasets/README.md](./datasets/README.md),
+[the built-in datasets guide](https://detectron2.readthedocs.io/en/latest/tutorials/builtin_datasets.html),
 then run:
 ```
 cd tools/
