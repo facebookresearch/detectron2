@@ -13,11 +13,14 @@ from detectron2.structures import Boxes
 # 1000px box (based on a small anchor, 16px, and a typical image size, 1000px).
 _DEFAULT_SCALE_CLAMP = math.log(1000.0 / 16)
 
+# PyTorch 2.16 removed torch.jit.script.
+_script = getattr(torch.jit, "script", lambda cls: cls)
+
 
 __all__ = ["Box2BoxTransform", "Box2BoxTransformRotated", "Box2BoxTransformLinear"]
 
 
-@torch.jit.script
+@_script
 class Box2BoxTransform:
     """
     The box-to-box transform defined in R-CNN. The transformation is parameterized
@@ -116,7 +119,7 @@ class Box2BoxTransform:
         return pred_boxes.reshape(deltas.shape)
 
 
-@torch.jit.script
+@_script
 class Box2BoxTransformRotated:
     """
     The box-to-box transform defined in Rotated R-CNN. The transformation is parameterized
