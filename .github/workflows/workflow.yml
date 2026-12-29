@@ -8,7 +8,7 @@ on:
 # Run linter with github actions for quick feedbacks.
 jobs:
   linter:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # run on PRs, or commits to facebookresearch (not internal)
     if: ${{ github.repository_owner == 'facebookresearch' || github.event_name == 'pull_request' }}
     steps:
@@ -139,7 +139,7 @@ jobs:
         uses: ./.github/actions/uninstall_tests
 
   linux_cpu_tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # run on PRs, or commits to facebookresearch (not internal)
     if: ${{ github.repository_owner == 'facebookresearch' || github.event_name == 'pull_request' }}
     strategy:
