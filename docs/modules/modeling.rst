@@ -46,6 +46,20 @@ Even just to add one line at some place,
 you'll likely need to find out the smallest registry which contains that line,
 and register your component to that registry.
 
+The complete list of registries is:
+
+* ``detectron2.modeling.META_ARCH_REGISTRY``
+* ``detectron2.modeling.BACKBONE_REGISTRY``
+* ``detectron2.modeling.PROPOSAL_GENERATOR_REGISTRY``
+* ``detectron2.modeling.RPN_HEAD_REGISTRY``
+* ``detectron2.modeling.ANCHOR_GENERATOR_REGISTRY``
+* ``detectron2.modeling.ROI_HEADS_REGISTRY``
+* ``detectron2.modeling.ROI_BOX_HEAD_REGISTRY``
+* ``detectron2.modeling.ROI_MASK_HEAD_REGISTRY``
+* ``detectron2.modeling.ROI_KEYPOINT_HEAD_REGISTRY``
+* ``detectron2.modeling.SEM_SEG_HEADS_REGISTRY``
+
+
 
 .. autodata:: detectron2.modeling.META_ARCH_REGISTRY
 .. autodata:: detectron2.modeling.BACKBONE_REGISTRY
@@ -56,3 +70,4 @@ and register your component to that registry.
 .. autodata:: detectron2.modeling.ROI_BOX_HEAD_REGISTRY
 .. autodata:: detectron2.modeling.ROI_MASK_HEAD_REGISTRY
 .. autodata:: detectron2.modeling.ROI_KEYPOINT_HEAD_REGISTRY
+.. autodata:: detectron2.modeling.SEM_SEG_HEADS_REGISTRY
